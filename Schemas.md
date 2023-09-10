@@ -57,7 +57,7 @@ const UsersSchema = new Schema(
     profileImage: {
       type: String,
     },
-    introducition: {
+    introduction: {
       type: String,
       maxlength: 100,
     },
