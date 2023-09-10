@@ -77,26 +77,45 @@ export type TypeIntroductionPost = Pick<
 <summary>접기/펼치기</summary>
 
 ```js
-import { ObjectId } from 'mongoose';
-
-interface User {
-  name: String;
-  profileImage: String;
-  introduction: String;
-  introductionPostsList: Array<ObjectId>;
-  preferredTags: Array<String>;
-}
-
-export type TypeUser = Pick<
-  User,
-  | 'name'
-  | 'profileImage'
-  | 'introduction'
-  | 'introductionPostsList'
-  | 'preferredTags'
->;
-
-export type TypeAuthor = Pick<User, 'name' | 'profileImage'>;
+// email, password 64자는 프론트엔드에서 관리. (password는 해쉬값이 들어 갈 것)
+const UsersSchema = new Schema(
+  {
+    email: {
+      type: String,
+      required: true,
+    },
+    password: {
+      type: String,
+      required: true,
+    },
+    name: {
+      type: String,
+      required: true,
+      maxlength: 12,
+    },
+    profileImage: {
+      type: String,
+    },
+    introduction: {
+      type: String,
+      maxlength: 100,
+    },
+    introductionPostsList: {
+      type: [
+        {
+          type: Schema.Types.ObjectId,
+          ref: 'IntroductionPost',
+        },
+      ],
+    },
+    preferredTags: {
+      type: Array<String>,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
 ```
 </details>
