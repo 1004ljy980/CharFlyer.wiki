@@ -23,6 +23,10 @@ const IntroductionPostsSchema = new Schema(
       type: String,
       required: true,
     },
+    summary: {
+      type: String,
+      maxlength: 100,
+    },
     category: {
       type: String,
       required: true,
