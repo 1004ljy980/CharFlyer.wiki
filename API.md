@@ -70,7 +70,7 @@ export type TypeIntroductionPost = Pick<
 ### POST
 |주소|내용|비고|
 |----|---|---|
-|POST api/users|유저 한명을 추가합니다.|개발 X|
+|POST api/users|유저 한명을 추가합니다.|개발 O|
 
 ### interface
 <details>
