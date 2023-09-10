@@ -68,3 +68,47 @@ export type TypeIntroductionPost = Pick<
 |주소|내용|비고|
 |----|---|---|
 |POST api/users|유저 한명을 추가합니다.|개발 X|
+
+### interface
+<details>
+<summary>접기/펼치기</summary>
+
+```js
+interface IntroductionPost {
+  author: string;
+  title: string;
+  thumbnail: string;
+  content: string;
+  summary: string;
+  category: string;
+  tags: string[];
+  views: number;
+  timestamps: string;
+}
+
+export type TypeIntroductionPostList = Pick<
+  IntroductionPost,
+  | 'author'
+  | 'title'
+  | 'thumbnail'
+  | 'summary'
+  | 'category'
+  | 'tags'
+  | 'views'
+  | 'timestamps'
+>;
+
+export type TypeIntroductionPost = Pick<
+  IntroductionPost,
+  | 'author'
+  | 'title'
+  | 'thumbnail'
+  | 'content'
+  | 'summary'
+  | 'category'
+  | 'tags'
+  | 'views'
+  | 'timestamps'
+>;
+```
+</details>
