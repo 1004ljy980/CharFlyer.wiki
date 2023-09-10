@@ -18,8 +18,10 @@ API 관련 내용을 정리해놓은 문서입니다.
 <summary>접기/펼치기</summary>
 
 ```js
+import { ObjectId } from 'mongoose';
+
 interface IntroductionPost {
-  author: string;
+  author: ObjectId;
   title: string;
   thumbnail: string;
   content: string;
@@ -54,6 +56,7 @@ export type TypeIntroductionPost = Pick<
   | 'views'
   | 'timestamps'
 >;
+
 ```
 </details>
 
@@ -74,41 +77,26 @@ export type TypeIntroductionPost = Pick<
 <summary>접기/펼치기</summary>
 
 ```js
-interface IntroductionPost {
-  author: string;
-  title: string;
-  thumbnail: string;
-  content: string;
-  summary: string;
-  category: string;
-  tags: string[];
-  views: number;
-  timestamps: string;
+import { ObjectId } from 'mongoose';
+
+interface User {
+  name: String;
+  profileImage: String;
+  introduction: String;
+  introductionPostsList: Array<ObjectId>;
+  preferredTags: Array<String>;
 }
 
-export type TypeIntroductionPostList = Pick<
-  IntroductionPost,
-  | 'author'
-  | 'title'
-  | 'thumbnail'
-  | 'summary'
-  | 'category'
-  | 'tags'
-  | 'views'
-  | 'timestamps'
+export type TypeUser = Pick<
+  User,
+  | 'name'
+  | 'profileImage'
+  | 'introduction'
+  | 'introductionPostsList'
+  | 'preferredTags'
 >;
 
-export type TypeIntroductionPost = Pick<
-  IntroductionPost,
-  | 'author'
-  | 'title'
-  | 'thumbnail'
-  | 'content'
-  | 'summary'
-  | 'category'
-  | 'tags'
-  | 'views'
-  | 'timestamps'
->;
+export type TypeAuthor = Pick<User, 'name' | 'profileImage'>;
+
 ```
 </details>
