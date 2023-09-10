@@ -54,11 +54,8 @@ export type TypeIntroductionPost = Pick<
   | 'views'
   | 'timestamps'
 >;
-
 ```
 </details>
-
-## 접기 끝
 
 ## users
 ### GET
