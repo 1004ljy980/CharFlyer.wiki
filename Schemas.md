@@ -32,7 +32,7 @@ const IntroductionPostsSchema = new Schema(
       required: true,
     },
     tags: {
-      type: Array,
+      type: Array<String>,
     },
     views: {
       type: Number,
@@ -62,10 +62,15 @@ const UsersSchema = new Schema(
       maxlength: 100,
     },
     introductionPostsList: {
-      type: Array,
+      type: [
+        {
+          type: Schema.Types.ObjectId,
+          ref: 'IntroductionPost',
+        },
+      ],
     },
     preferredTags: {
-      type: Array,
+      type: Array<String>,
     },
   },
   {
