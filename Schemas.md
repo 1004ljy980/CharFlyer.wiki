@@ -5,9 +5,10 @@
 ```js
 const IntroductionPostsSchema = new Schema(
   {
-    id: {
+    introductionPostId: {
       type: Number,
       required: true,
+      unique: true,
     },
     author: {
       type: Schema.Types.ObjectId,
