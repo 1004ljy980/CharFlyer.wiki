@@ -29,6 +29,7 @@ const IntroductionPostsSchema = new Schema(
     },
     category: {
       type: String,
+      enum: ['character', 'goods'],
       required: true,
     },
     tags: {
