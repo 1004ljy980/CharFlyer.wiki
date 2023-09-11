@@ -5,6 +5,10 @@
 ```js
 const IntroductionPostsSchema = new Schema(
   {
+    id: {
+      type: Number,
+      required: true,
+    },
     author: {
       type: Schema.Types.ObjectId,
       ref: 'User',
