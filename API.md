@@ -18,11 +18,10 @@ API 관련 내용을 정리해놓은 문서입니다.
 <summary>접기/펼치기</summary>
 
 ```js
-import { ObjectId } from 'mongoose';
-
 interface IntroductionPost {
+  id: String;
   introductionPostId: String;
-  authorId: ObjectId;
+  authorId: String;
   authorName: String;
   authorImage: String;
   title: String;
@@ -30,13 +29,14 @@ interface IntroductionPost {
   content: String;
   summary: String;
   category: String;
-  tags: Array<String>;
+  tags: String[];
   views: Number;
   timestamps: String;
 }
 
 export type TypeIntroductionPostList = Pick<
   IntroductionPost,
+  | 'id'
   | 'introductionPostId'
   | 'authorId'
   | 'authorName'
@@ -50,8 +50,9 @@ export type TypeIntroductionPostList = Pick<
   | 'timestamps'
 >;
 
-export type TypeIntroductionPost = Pick<
+export type TypeIntroductionPostDetail = Pick<
   IntroductionPost,
+  | 'id'
   | 'introductionPostId'
   | 'authorId'
   | 'authorName'
@@ -65,7 +66,6 @@ export type TypeIntroductionPost = Pick<
   | 'views'
   | 'timestamps'
 >;
-
 ```
 </details>
 
