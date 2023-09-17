@@ -10,7 +10,7 @@ const IntroductionPostsSchema = new Schema(
       required: true,
       unique: true,
     },
-    authorId: {
+    author: {
       type: Schema.Types.ObjectId,
       ref: 'User',
       required: true,
