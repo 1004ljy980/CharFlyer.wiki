@@ -74,7 +74,9 @@ export type TypeIntroductionPostDetail = Pick<
 |주소|내용|비고|
 |----|---|---|
 |GET api/users|유저 리스트를 받아옵니다.|개발 O|
-|GET api/introduction-posts/[postId]|유저 한명의 상세 사항을 받아옵니다.|개발 X|
+|GET api/users?email=[email]|해당 이메일이 존재하는지 확인합니다.|개발 X|
+|GET api/users?name=[name]|해당 닉네임이 존재하는지 확인합니다.|개발 X|
+|GET api/users/[userId]|유저 한명의 상세 사항을 받아옵니다.|개발 X|
 
 ### POST
 |주소|내용|비고|
