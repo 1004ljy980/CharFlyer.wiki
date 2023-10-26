@@ -3,6 +3,8 @@ CharFlyer 프로젝트에 대해 자세히 알아보고 싶으면 오른쪽 사�
 
 이 문서에선 기초적인 정보를 명시하고 있습니다.
 
+참고 사항 https://velog.io/@movie/Github-Github-Wiki-%EC%93%B0%EA%B8%B0
+
 ## 폴더 구조
 ```c
 📁src {root}
