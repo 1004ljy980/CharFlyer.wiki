@@ -149,3 +149,17 @@ Next.js 13에 내장되어있는 fetch를 사용합니다. fetch의 구성은 �
 ```ts
 fetch(`${도메인}${라우팅주소}`, {...헤더상수, 캐시여부})
 ```
+
+TypeResponse는 `{ status : number, message : string }`을 가진 타입입니다.<br>
+해당 타입을 사용하는 예시는 다음과 같습니다.
+```ts
+export async function postUser(
+  formData: FormData
+): Promise<TypeUser & TypeResponse> {
+  ...
+  const data = await response.json();
+
+  return { ...data, status: response.status };
+}
+```
+해당 타입을 사용하는 Fetcher 함수는 내부적으로 data를 계산 후 status를 추가하여 반환합니다.
