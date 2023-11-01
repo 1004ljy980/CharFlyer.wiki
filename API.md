@@ -111,3 +111,30 @@ export type TypeUser = Pick<
 export type TypeAuthor = Pick<User, 'name' | 'profileImage'>;
 ```
 </details>
+
+## 프론트단의 API 사용
+프론트엔드에서는 API를 @/utils/api/Fetcher.ts 파일에서 다룹니다. 기본적으로 다음과 같은 코드 예시를 가집니다.
+```ts
+const URL = `${protocol}://${DOMAIN}:${PORT}/api`;
+const GET = {
+  method: 'GET',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+};
+
+export async function getIntroductionPostsList(
+  page: number = 0
+): Promise<TypeIntroductionPostList[]> {
+  const response = await fetch(`${URL}${API_ROUTES.INTRODUCNTION_POSTS}`, {
+    ...GET,
+    cache: 'no-store',
+  });
+
+  return response.json();
+}
+```
+Next.js 13에 내장되어있는 fetch를 사용합니다. fetch의 구성은 다음과 같습니다.
+```ts
+fetch(`${도메인}${라우팅주소}`, {...헤더상수, 캐시여부})
+```
