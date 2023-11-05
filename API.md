@@ -124,27 +124,23 @@ export type TypeAuthor = Pick<User, 'name' | 'profileImage'>;
 ---
 
 ## 프론트단의 API 사용
-프론트엔드에서는 API를 @/utils/api/Fetcher.ts 파일에서 다룹니다. 본 프로젝트에서는 기존 fetch 함수를 변형한 `easyFetch` 함수를 사용합니다.
+프론트엔드에서는 API를 @/utils/api/Fetcher.ts 파일에서 다룹니다.<br>
+본 프로젝트에서는 기존 Next.js 13 fetch 함수를 변형한 `easyFetch.ts` 의 커스텀 함수를 사용합니다.
 ```ts
-// fetch 상수
-const URL = `${protocol}://${DOMAIN}:${PORT}/api`;
-const GET = {
-  method: 'GET',
-  headers: {
-    'Content-Type': 'application/json',
+// easyFetch header
+const header = {
+  GET: {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
   },
-};
-const POST = {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-};
-const POST_FORM = {
-  method: 'POST',
-  headers: {
-    // 'Content-Type': 'multipart/form-data'
-    // 해당 값은 encType에 의해 자동으로 지정될 것임.
+  POST: {
+    method: 'POST',
+    headers: {
+      // 'Content-Type': 'multipart/form-data'
+      // 해당 값은 encType에 의해 자동으로 지정될 것임.
+    },
   },
 };
 
@@ -153,34 +149,61 @@ type TypeHeader = {
   method: string;
   headers: HeadersInit;
 };
-const easyFetch = async (
+export const easyFetch = async (
+  url: string,
   route: string,
   header: TypeHeader,
   params?: string,
   options?: object
 ) => {
-  return await fetch(`${URL}${route}?${params}`, {
+  const response = await fetch(`${url}${route}?${params}`, {
     ...header,
     ...options,
   });
-};
-```
-Next.js 13에 내장되어있는 fetch를 응용한 `easyFetch`의 구성은 다음과 같습니다.
-```ts
-easyFetch(route, header, params?, options?);
-```
-options 는 body 등을 포합합니다.
-
-TypeResponse는 `{ status : number, message : string }`을 가진 타입입니다.<br>
-해당 타입을 사용하는 예시는 다음과 같습니다.
-```ts
-export async function postLogin(formData: FormData): Promise<TypeResponse> {
-  const response = await easyFetch(API_ROUTES.SESSION, POST_FORM, '', {
-    body: formData,
-  });
   const data = await response.json();
 
-  return { ...data, status: response.status };
+  return { data: data, status: response.status };
+};
+
+// 각 method에 따른 함수
+export const get = async (
+  url: string,
+  route: string,
+  params?: string,
+  options?: object
+) => {
+  return easyFetch(url, route, header.GET, params, options);
+};
+export const post = async (
+  url: string,
+  route: string,
+  data: any,
+  params?: string,
+  options?: object
+) => {
+  return easyFetch(url, route, header.POST, params, { ...options, body: data });
+};
+```
+기존 fetch의 3가지 단점을 개선하였습니다.
+1. response.json()을 내부에서 수행한다.
+2. header 객체를 통해 간단히 GET, POST 등의 메소드를 및 헤더를 설정한다.
+3. data와 status를 한 번에 반환한다.
+
+`TypeResponse`는 data에 `{message : string}`, response 자체에 `{status : number}`를 추가하는 제네럴 타입입니다.<br>
+타입의 내용은 다음과 같습니다.
+```ts
+type TypeResponse<T> = {
+  data: T & { message: string };
+  status: number;
+};
+```
+`easyFetch.ts` 함수와 `TypeResponse`를 응용하여 작성하는 최종 예시는 다음과 같습니다.
+```ts
+export async function postLogin(
+  formData: FormData
+): Promise<TypeResponse<object>> {
+  const data = await post(URL, API_ROUTES.SESSION, formData);
+
+  return data;
 }
 ```
-해당 타입을 사용하는 Fetcher 함수는 내부적으로 data를 계산 후 status를 추가하여 반환합니다.
