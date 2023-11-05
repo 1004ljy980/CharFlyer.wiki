@@ -124,8 +124,9 @@ export type TypeAuthor = Pick<User, 'name' | 'profileImage'>;
 ---
 
 ## 프론트단의 API 사용
-프론트엔드에서는 API를 @/utils/api/Fetcher.ts 파일에서 다룹니다. 기본적으로 다음과 같은 코드 예시를 가집니다.
+프론트엔드에서는 API를 @/utils/api/Fetcher.ts 파일에서 다룹니다. 본 프로젝트에서는 기존 fetch 함수를 변형한 `easyFetch` 함수를 사용합니다.
 ```ts
+// fetch 상수
 const URL = `${protocol}://${DOMAIN}:${PORT}/api`;
 const GET = {
   method: 'GET',
@@ -133,30 +134,50 @@ const GET = {
     'Content-Type': 'application/json',
   },
 };
+const POST = {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+};
+const POST_FORM = {
+  method: 'POST',
+  headers: {
+    // 'Content-Type': 'multipart/form-data'
+    // 해당 값은 encType에 의해 자동으로 지정될 것임.
+  },
+};
 
-export async function getIntroductionPostsList(
-  page: number = 0
-): Promise<TypeIntroductionPostList[]> {
-  const response = await fetch(`${URL}${API_ROUTES.INTRODUCNTION_POSTS}`, {
-    ...GET,
-    cache: 'no-store',
+// 커스텀 fetch 함수
+type TypeHeader = {
+  method: string;
+  headers: HeadersInit;
+};
+const easyFetch = async (
+  route: string,
+  header: TypeHeader,
+  params?: string,
+  options?: object
+) => {
+  return await fetch(`${URL}${route}?${params}`, {
+    ...header,
+    ...options,
   });
-
-  return response.json();
-}
+};
 ```
-Next.js 13에 내장되어있는 fetch를 사용합니다. fetch의 구성은 다음과 같습니다.
+Next.js 13에 내장되어있는 fetch를 응용한 `easyFetch`의 구성은 다음과 같습니다.
 ```ts
-fetch(`${도메인}${라우팅주소}`, {...헤더상수, 캐시여부})
+easyFetch(route, header, params?, options?);
 ```
+options 는 body 등을 포합합니다.
 
 TypeResponse는 `{ status : number, message : string }`을 가진 타입입니다.<br>
 해당 타입을 사용하는 예시는 다음과 같습니다.
 ```ts
-export async function postUser(
-  formData: FormData
-): Promise<TypeUser & TypeResponse> {
-  ...
+export async function postLogin(formData: FormData): Promise<TypeResponse> {
+  const response = await easyFetch(API_ROUTES.SESSION, POST_FORM, '', {
+    body: formData,
+  });
   const data = await response.json();
 
   return { ...data, status: response.status };
