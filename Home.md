@@ -21,11 +21,11 @@ CharFlyer 프로젝트에 대해 자세히 알아보고 싶으면 오른쪽 사�
           ┕ 📄route.ts
     ┕ 📄page.tsx // app의 page
     ┕ 📄layout.tsx // 전역 layout
-  ┕ 📁frontend
+  ┕ 📁frontend // 프론트엔드 사용
     ┕ 📁constants
     ┕ 📁types
     ┕ 📁utils
-  ┕ 📁backend
+  ┕ 📁backend // 백엔드 사용
     ┕ 📁constants
     ┕ 📁schemas
     ┕ 📁utils
