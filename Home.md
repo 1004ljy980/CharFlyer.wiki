@@ -15,20 +15,20 @@ CharFlyer 프로젝트에 대해 자세히 알아보고 싶으면 오른쪽 사�
       ┕ 📁routeFolder // 각 페이지 폴더
         ┕ 📁_components // 각 페이지의 component
         ┕ 📄page.tsx
-    ┕ 📁api
-      ┕ 📁routeFolder // 각 라우터 폴더
-        ┕ 📄route.ts
+    ┕ 📁(api)
+      ┕ 📁api
+        ┕ 📁routeFolder // 각 라우터 폴더
+          ┕ 📄route.ts
     ┕ 📄page.tsx // app의 page
     ┕ 📄layout.tsx // 전역 layout
-  ┕ 📁constants
-  ┕ 📁schemas
-  ┕ 📁types
-    ┕ 📁interfaces
-  ┕ 📁utils
-    ┕ 📁api
-    ┕ 📁db
-    ┕ 📁hooks
-    ┕ 📁middleware
+  ┕ 📁frontend
+    ┕ 📁constants
+    ┕ 📁types
+    ┕ 📁utils
+  ┕ 📁backend
+    ┕ 📁constants
+    ┕ 📁schemas
+    ┕ 📁utils
 ```
 
 ## 커밋 컨벤션
