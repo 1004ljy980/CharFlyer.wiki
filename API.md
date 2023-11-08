@@ -153,7 +153,7 @@ export const easyFetch = async (
   url: string,
   route: string,
   header: TypeHeader,
-  params?: string,
+  params: string = '',
   options?: object
 ) => {
   const response = await fetch(`${url}${route}?${params}`, {
